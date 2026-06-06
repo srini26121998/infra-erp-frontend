@@ -1,0 +1,255 @@
+{
+	"info": {
+		"_postman_id": "8d3a1f2e-4b5c-4d6e-9f1a-2b3c4d5e6f7a",
+		"name": "Organization API",
+		"description": "API for managing Departments and Designations",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Departments",
+			"item": [
+				{
+					"name": "List Departments",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/org/departments",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"org",
+								"departments"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create Department",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Information Technology\",\n    \"code\": \"IT\",\n    \"headEmployeeId\": null,\n    \"parentDepartmentId\": null\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/org/departments",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"org",
+								"departments"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Department",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"IT Operations\",\n    \"code\": \"IT-OPS\",\n    \"status\": \"Active\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/org/departments/:id",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"org",
+								"departments",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": ""
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Department",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/org/departments/:id",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"org",
+								"departments",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": ""
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Designations",
+			"item": [
+				{
+					"name": "List Designations",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/org/designations",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"org",
+								"designations"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create Designation",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Senior Developer\",\n    \"grade\": \"L2\",\n    \"departmentId\": null\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/org/designations",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"org",
+								"designations"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Designation",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Lead Developer\",\n    \"grade\": \"L3\",\n    \"status\": \"Active\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/org/designations/:id",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"org",
+								"designations",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": ""
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Designation",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/org/designations/:id",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"org",
+								"designations",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": ""
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:5001/v1",
+			"type": "string"
+		}
+	]
+}

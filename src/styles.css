@@ -1,0 +1,580 @@
+@import 'tailwindcss/base';
+@import 'tailwindcss/components';
+@import 'tailwindcss/utilities';
+
+/* =================================================================
+   FLUP DESIGN SYSTEM
+   Font : Inter  |  Base: 13px  |  Accent: Teal-Green #10b981
+================================================================= */
+
+/* â”€â”€ Base Reset â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html {
+    font-size: 13px; /* Standard base font size */
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    @apply font-sans;
+  }
+
+  /* Scale font size based on screen size */
+  @media (min-width: 768px) {
+    html { font-size: 14px; }
+  }
+  @media (min-width: 1280px) {
+    html { font-size: 15px; }
+  }
+  @media (min-width: 1536px) {
+    html { font-size: 16px; }
+  }
+
+  body {
+    background-color: #f4f4f6;
+    color: #111827;
+    font-family: 'Inter', 'system-ui', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-feature-settings: 'cv11', 'ss01';
+  }
+
+  /* â”€â”€ Headings â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+  h1, h2, h3, h4 {
+    @apply font-display;
+  }
+
+  h1 {
+    @apply text-3xl font-bold tracking-tight text-surface-900;
+  }
+  h2 {
+    @apply text-2xl font-semibold tracking-tight text-surface-900;
+  }
+  h3 {
+    @apply text-xl font-semibold tracking-tight text-surface-900;
+  }
+  h4 {
+    @apply text-lg font-semibold text-surface-800;
+  }
+  h5, h6 {
+    @apply text-base font-semibold text-surface-700;
+  }
+
+  p {
+    @apply text-base leading-relaxed text-surface-500;
+  }
+
+  small {
+    @apply text-xs text-surface-400;
+  }
+
+  strong { 
+    @apply font-semibold text-surface-900; 
+  }
+
+  label {
+    @apply text-xs font-semibold tracking-wider text-surface-400;
+  }
+
+  .remove-uppercase,
+  .remove-uppercase label,
+  .remove-uppercase th,
+  .remove-uppercase .text-label,
+  .remove-uppercase .text-micro,
+  .remove-uppercase .meta-label,
+  .remove-uppercase .section-label,
+  .remove-uppercase .micro-label,
+  .remove-uppercase .btn,
+  .remove-uppercase .form-group label {
+    text-transform: none !important;
+  }
+
+  /* â”€â”€ Table â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+  table { font-size: 13px; line-height: 1.5; width: 100%; }
+
+  thead th {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    color: #9ca3af;
+    background-color: #f9fafb;
+    padding: 9px 14px;
+    white-space: nowrap;
+  }
+
+  tbody td {
+    font-size: 13px;
+    color: #374151;
+    padding: 10px 14px;
+    border-bottom: 1px solid #f8f9fa;
+  }
+
+  tbody tr:hover td { background-color: #f9fafb; }
+  tbody tr:last-child td { border-bottom: none; }
+
+  /* â”€â”€ Typography utilities â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+
+  /* Page title â€” "Dashboard" 22px bold */
+  .page-title {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: #111827;
+  }
+
+  /* Sub-label below page title */
+  .page-subtitle {
+    font-size: 12px;
+    font-weight: 400;
+    color: #9ca3af;
+  }
+
+  /* Section group header â€” "MARKETING", "PAYMENTS" */
+  .nav-group-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: #9ca3af;
+  }
+
+  /* Metric value â€” "567,899" */
+  .metric-value {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: #111827;
+    line-height: 1.2;
+  }
+
+  /* Metric label â€” "Total customers" */
+  .metric-label {
+    font-size: 11px;
+    font-weight: 500;
+    color: #9ca3af;
+  }
+
+  /* Positive delta â€” "+2.5%" in green */
+  .delta-positive {
+    font-size: 11px;
+    font-weight: 600;
+    color: #10b981;
+  }
+
+  /* Negative delta â€” "-0.2%" in red */
+  .delta-negative {
+    font-size: 11px;
+    font-weight: 600;
+    color: #ef4444;
+  }
+
+  .text-body        { font-size: 13px; line-height: 1.6; color: #374151; }
+  .text-body-strong { font-size: 13px; font-weight: 600; color: #111827; }
+  .text-muted       { font-size: 12px; color: #9ca3af; }
+  .text-label       { font-size: 11px; font-weight: 600; letter-spacing: 0.06em; color: #9ca3af; }
+  .text-value       { font-size: 13px; font-weight: 600; color: #111827; }
+  .text-caption     { font-size: 11px; color: #9ca3af; }
+  .text-micro       { font-size: 10px; font-weight: 600; letter-spacing: 0.08em; color: #9ca3af; }
+  .meta-label       { font-size: 11px; font-weight: 600; letter-spacing: 0.06em; color: #9ca3af; }
+  .meta-value       { font-size: 13px; font-weight: 600; color: #111827; }
+  .section-label    { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; color: #9ca3af; }
+  .micro-label      { font-size: 10px; font-weight: 700; letter-spacing: 0.08em; color: #6b7280; }
+}
+
+
+/* =================================================================
+   COMPONENTS
+================================================================= */
+@layer components {
+
+  /* â”€â”€ Cards â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+  /* Flup cards: pure white, 12px radius, very light shadow */
+  .card {
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04), 0 1px 2px rgba(0,0,0,0.03);
+    padding: 20px;
+    border: 1px solid #f8f9fa;
+    transition: box-shadow 150ms ease;
+  }
+  .card:hover {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.07);
+  }
+
+  .card-flat {
+    background-color: #ffffff;
+    border-radius: 12px;
+    padding: 20px;
+    border: 1px solid #e5e7eb;
+  }
+
+  .card-sm {
+    background-color: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    padding: 14px 16px;
+    border: 1px solid #f8f9fa;
+  }
+
+  .glass {
+    background-color: rgba(255,255,255,0.95);
+    backdrop-filter: blur(16px);
+    border-radius: 12px;
+    border: 1px solid #f1f5f9;
+  }
+
+  /* â”€â”€ Buttons â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+  /* Flup uses rounded-md, teal primary, weight 500 */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl font-bold
+           transition-all duration-200 focus:outline-none 
+           disabled:opacity-50 disabled:cursor-not-allowed active:scale-[0.95] select-none
+           uppercase tracking-widest cursor-pointer;
+    font-size: 11px;
+    padding: 10px 20px;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, #4ade80 0%, #10b981 100%);
+    color: white;
+    shadow: 0 4px 12px rgba(16, 185, 129, 0.2);
+    border: none;
+  }
+  .btn-primary:hover { 
+    shadow: 0 6px 16px rgba(16, 185, 129, 0.3);
+    transform: translateY(-1px);
+    filter: brightness(1.05);
+  }
+  .btn-primary:focus { @apply ring-2 ring-emerald-500/20 ring-offset-2; }
+
+  .btn-secondary {
+    background-color: #ffffff;
+    color: #374151;
+    border: 1px solid #e5e7eb;
+  }
+  .btn-secondary:hover { background-color: #f9fafb; border-color: #d1d5db; }
+  .btn-secondary:focus { box-shadow: 0 0 0 3px rgba(0,0,0,0.06); }
+
+  .btn-danger {
+    background-color: #ef4444;
+    color: #ffffff;
+    border: 1px solid transparent;
+  }
+  .btn-danger:hover { background-color: #dc2626; }
+
+  .btn-ghost {
+    background-color: transparent;
+    color: #6b7280;
+    border: 1px solid transparent;
+  }
+  .btn-ghost:hover { background-color: #ffffff; color: #111827; }
+
+  /* Button sizes */
+  .btn-xs  { font-size: 11px; padding: 4px 10px; border-radius: 6px; }
+  .btn-sm  { font-size: 12px; padding: 5px 12px; border-radius: 8px; }
+  .btn-md  { font-size: 13px; padding: 7px 14px; border-radius: 8px; }
+  .btn-lg  { font-size: 14px; padding: 9px 18px; border-radius: 10px; }
+
+  .btn-xs svg { width: 12px; height: 12px; }
+  .btn-sm svg { width: 14px; height: 14px; }
+  .btn-md svg { width: 15px; height: 15px; }
+  .btn-lg svg { width: 16px; height: 16px; }
+
+  /* â”€â”€ Inputs â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+  .input-field {
+    width: 100%;
+    border-radius: 8px;
+    border: 1px solid #e5e7eb;
+    background-color: #ffffff;
+    color: #111827;
+    font-size: 13px;
+    padding: 7px 12px;
+    outline: none;
+    transition: border-color 150ms ease, box-shadow 150ms ease;
+  }
+  .input-field::placeholder { color: #9ca3af; }
+  .input-field:hover { border-color: #d1d5db; }
+  .input-field:focus {
+    border-color: #10b981;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.05);
+  }
+
+  .input-label {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    margin-bottom: 5px;
+    color: #6b7280;
+  }
+
+  /* â”€â”€ Badges / Pills â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+  /* Flup uses small pill badges */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+  }
+  .badge-green  { background: #ecfdf5; color: #059669; }
+  .badge-red    { background: #fef2f2; color: #dc2626; }
+  .badge-yellow { background: #fffbeb; color: #d97706; }
+  .badge-blue   { background: #eff6ff; color: #2563eb; }
+  .badge-gray   { background: #f8f9fa; color: #6b7280; }
+  .badge-orange { background: #fff7ed; color: #ea580c; }
+
+  /* â”€â”€ Stat / Metric Card â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+  .stat-card {
+    background-color: #ffffff;
+    border-radius: 12px;
+    border: 1px solid #f8f9fa;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    transition: box-shadow 150ms ease;
+  }
+  .stat-card:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.07); }
+
+  /* â”€â”€ Nav Item â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+  /* Flup active: light green bg, green text, rounded */
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 10px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #6b7280;
+    transition: background-color 150ms ease, color 150ms ease;
+    cursor: pointer;
+  }
+  .nav-item:hover { background-color: #f3f4f6; color: #111827; }
+  .nav-item.active { 
+    background-color: #e6f4ea;
+    color: #111827; 
+    font-weight: 600;
+  }
+  .nav-item.active svg { color: #0f9d58; }
+
+  /* â”€â”€ Table Wrapper â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+  .table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: 12px;
+    border: 1px solid #f8f9fa;
+    background-color: #ffffff;
+  }
+
+  .data-table { width: 100%; border-collapse: collapse; }
+
+  .data-table thead th {
+    text-align: left;
+    background-color: #f9fafb;
+    border-bottom: 1px solid #f8f9fa;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    color: #9ca3af;
+    padding: 9px 14px;
+    white-space: nowrap;
+  }
+
+  .data-table tbody td {
+    font-size: 13px;
+    color: #374151;
+    padding: 10px 14px;
+    border-bottom: 1px solid #f9fafb;
+  }
+
+  .data-table tbody tr:last-child td { border-bottom: none; }
+  .data-table tbody tr:hover td { background-color: #f9fafb; }
+
+  /* â”€â”€ Page header â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+  .page-header { margin-bottom: 20px; }
+  .page-header h1 { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; color: #111827; }
+  .page-header p  { font-size: 12px; color: #9ca3af; margin-top: 2px; }
+
+  /* â”€â”€ Divider â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+  .divider { border-top: 1px solid #f8f9fa; margin: 16px 0; }
+
+  /* â”€â”€ Form group â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+  .form-group { display: flex; flex-direction: column; gap: 5px; }
+  .form-group label { font-size: 11px; font-weight: 600; letter-spacing: 0.05em; color: #6b7280; }
+}
+
+
+/* =================================================================
+   SCROLLBAR â€” Thin, Flup-style
+================================================================= */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #e5e7eb; border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: #d1d5db; }
+
+
+/* =================================================================
+   FOCUS RING â€” Teal
+================================================================= */
+:focus-visible {
+  outline: 2px solid #10b981;
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+
+/* =================================================================
+   SELECTION
+================================================================= */
+::selection { background-color: #a7f3d0; color: #064e3b; }
+
+
+/* =================================================================
+   ANIMATIONS
+================================================================= */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(8px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+.animate-fade-in     { animation: fadeIn 180ms ease-out both; }
+.animate-slide-right { animation: slideInRight 180ms ease-out both; }
+
+/* ── Responsive Utilities ────────────────────────────────────────── */
+.custom-scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+.custom-scrollbar-hide {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+
+@media (max-width: 640px) {
+  .mobile-p-0 { padding: 0 !important; }
+  .mobile-m-0 { margin: 0 !important; }
+  .mobile-rounded-none { border-radius: 0 !important; }
+}
+
+@media (max-width: 767px) {
+  /* Prevent horizontal overflow on mobile */
+  .overflow-x-auto-mobile {
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+  }
+  .overflow-y-auto-mobile {
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch;
+  }
+  .mobile-stack {
+    display: flex !important;
+    flex-direction: column !important;
+  }
+  .mobile-w-full {
+    width: 100% !important;
+  }
+  .mobile-text-left {
+    text-align: left !important;
+  }
+  .mobile-text-center {
+    text-align: center !important;
+  }
+  .mobile-hidden {
+    display: none !important;
+  }
+  .mobile-gap-0 {
+    gap: 0 !important;
+  }
+  .mobile-gap-2 {
+    gap: 0.5rem !important;
+  }
+  .mobile-p-3 {
+    padding: 0.75rem !important;
+  }
+  .mobile-px-3 {
+    padding-left: 0.75rem !important;
+    padding-right: 0.75rem !important;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .tablet-grid-2 {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+  .tablet-text-sm {
+    font-size: 0.875rem !important;
+  }
+}
+
+/* Container max-width helpers for responsive content */
+.container-responsive {
+  width: 100%;
+  max-width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+@media (min-width: 640px) {
+  .container-responsive { max-width: 640px; padding-left: 1.5rem; padding-right: 1.5rem; }
+}
+@media (min-width: 768px) {
+  .container-responsive { max-width: 768px; }
+}
+@media (min-width: 1024px) {
+  .container-responsive { max-width: 1024px; padding-left: 2rem; padding-right: 2rem; }
+}
+@media (min-width: 1280px) {
+  .container-responsive { max-width: 1280px; }
+}
+
+/* Safe area insets for modern mobile devices */
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+.safe-top {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+/* Touch-friendly target size for mobile */
+.min-touch-target {
+  min-height: 44px;
+  min-width: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Responsive map wrapper for attendance insights */
+.map-wrapper {
+  position: relative;
+  width: 100%;
+  height: 300px;
+  overflow: hidden;
+  border-radius: 1rem;
+}
+@media (min-width: 768px) {
+  .map-wrapper { height: 350px; }
+}
+@media (min-width: 1024px) {
+  .map-wrapper { height: 400px; }
+}
+
+/* ── Gradient Utilities ────────────────────────────────────────── */
+.bg-gradient-primary {
+  background: linear-gradient(135deg, #4ade80 0%, #10b981 100%) !important;
+  border: none !important;
+}
+
+.text-gradient-primary {
+  background: linear-gradient(135deg, #4ade80 0%, #10b981 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+

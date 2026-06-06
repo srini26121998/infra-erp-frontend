@@ -1,0 +1,250 @@
+{
+	"info": {
+		"_postman_id": "c1f2a3b4-5d6e-7f8a-9b0c-1d2e3f4a5b6c",
+		"name": "ERP - Job Openings",
+		"description": "API collection for managing Job Openings in the ERP system.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "List Job Openings",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{token}}",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "{{baseUrl}}/jobs?status=Open&page=1&limit=20",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"jobs"
+					],
+					"query": [
+						{
+							"key": "status",
+							"value": "Open"
+						},
+						{
+							"key": "page",
+							"value": "1"
+						},
+						{
+							"key": "limit",
+							"value": "20"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get Job Opening Details",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{token}}",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "{{baseUrl}}/jobs/:id",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"jobs",
+						":id"
+					],
+					"variable": [
+						{
+							"key": "id",
+							"value": "uuid-here"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Create Job Opening",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{token}}",
+						"type": "text"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"title\": \"Senior Frontend Lead\",\n    \"departmentId\": \"uuid-dept\",\n    \"designationId\": \"uuid-desig\",\n    \"openings\": 2,\n    \"jobType\": \"Full-time\",\n    \"location\": \"Remote\",\n    \"description\": \"Responsible for leading the frontend team...\",\n    \"requirements\": \"React, Angular, Node.js expert\",\n    \"salaryRange\": \"15L - 25L PA\",\n    \"deadline\": \"2024-12-31\",\n    \"status\": \"Open\"\n}"
+				},
+				"url": {
+					"raw": "{{baseUrl}}/jobs",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"jobs"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Update Job Opening",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{token}}",
+						"type": "text"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"title\": \"Senior Frontend Lead (Updated)\",\n    \"departmentId\": \"uuid-dept\",\n    \"designationId\": \"uuid-desig\",\n    \"openings\": 3,\n    \"jobType\": \"Full-time\",\n    \"location\": \"Hybrid\",\n    \"description\": \"Updated description...\",\n    \"requirements\": \"React, Angular, Node.js expert\",\n    \"salaryRange\": \"18L - 28L PA\",\n    \"deadline\": \"2025-01-31\",\n    \"status\": \"Open\"\n}"
+				},
+				"url": {
+					"raw": "{{baseUrl}}/jobs/:id",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"jobs",
+						":id"
+					],
+					"variable": [
+						{
+							"key": "id",
+							"value": "uuid-here"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Patch Job Status",
+			"request": {
+				"method": "PATCH",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{token}}",
+						"type": "text"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"status\": \"Closed\"\n}"
+				},
+				"url": {
+					"raw": "{{baseUrl}}/jobs/:id/status",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"jobs",
+						":id",
+						"status"
+					],
+					"variable": [
+						{
+							"key": "id",
+							"value": "uuid-here"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Delete Job Opening",
+			"request": {
+				"method": "DELETE",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{token}}",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "{{baseUrl}}/jobs/:id",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"jobs",
+						":id"
+					],
+					"variable": [
+						{
+							"key": "id",
+							"value": "uuid-here"
+						}
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:3000/api",
+			"type": "string"
+		},
+		{
+			"key": "token",
+			"value": "your-jwt-token-here",
+			"type": "string"
+		}
+	]
+}
